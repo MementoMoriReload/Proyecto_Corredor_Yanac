@@ -27,7 +27,7 @@ Emulacion funcional exclusivamente en API <= 36
 
 
 
-  - En la carpeta api-gateway-base (Puerto 8081) ejecuta: 
+  - En la carpeta api-gateway-base (Puerto 8080) ejecuta: 
     ```http
     .\mvnw.cmd spring-boot:run.
       ```
