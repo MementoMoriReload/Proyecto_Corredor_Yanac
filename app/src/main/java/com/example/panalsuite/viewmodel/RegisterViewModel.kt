@@ -19,7 +19,15 @@ data class RegisterUiState(
 
 ){
     val nameError: String?
-        get() = if (name.isBlank() || name.trim().length < 3) "El nombre es obligatorio" else null
+        get() {
+            val trim = name.trim()
+            return when {
+                name.isBlank()-> "El nombre es obligatorio"
+                trim.length < 3 -> "El nombre debe tener al menos 3 caracteres"
+                !NAME_PATTERN.matches(trim) -> "El nombre contiene caracteres inválidos"
+                else -> null
+            }
+        }
 
     val emailError: String?
         get() = when {

@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+val NAME_PATTERN = Regex("^[\\p{L}]+(?:[ '-][\\p{L}]+)*$");
 val EMAIL_REGEX = Regex("^[A-Za-z0-9._%+-]+@panal.cl$")
 
 data class LoginUiState(
@@ -40,9 +41,14 @@ data class LoginUiState(
 
 class AuthViewModel(
     application: Application,
-    private val repository: AuthRepository = AuthRepository(),
-    private val sessionManager: SessionManager=SessionManager(application)
+    private val repository: AuthRepository,
+    private val sessionManager: SessionManager
 ) : AndroidViewModel(application) {
+    constructor(application: Application) : this(
+        application = application,
+        repository = AuthRepository(),
+        sessionManager = SessionManager(application)
+    )
 
     private val _currentUser = MutableStateFlow<User?>(sessionManager.getSavedUser())
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
